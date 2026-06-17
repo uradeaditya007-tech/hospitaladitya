@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarePlus Hospital</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header updated to center both Logo and Navigation links */
+header{
+    background:#0066cc;
+    color:#fff;
+    display:flex;
+    flex-direction: column; /* Stacks elements vertically */
+    justify-content:center;
+    align-items:center;     /* Centers everything horizontally */
+    gap: 15px;              /* Adds clean spacing between logo and menu */
+    padding:20px 8%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Logo layout updated to align the SVG icon and text inline */
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    white-space: nowrap;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* Space between logo icon and text */
+}
+
+/* Fixed: Styled the shield hospital logo badge */
+.logo svg {
+    width: 38px;
+    height: 38px;
+    fill: #ffffff; /* Icon color matches text */
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;       /* Ensures links wrap nicely on smaller screens */
+    gap: 25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover{
+    color:gold;
+}
+
+/* Single Hero Banner Layout */
+.hero-banner{
+    position:relative;
+    height:80vh;
+    width: 100%;
+    overflow:hidden;
+}
+
+.hero-banner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.hero-banner::before{
+    content:"";
+    position:absolute;
+    top: 0;
+    left: 0;
+    width:100%;
+    height:100%;
+    background:rgba(0, 0, 0, 0.55);
+    z-index: 1;
+}
+
+.banner-content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    z-index:2;
+    width: 90%;
+    max-width: 800px;
+}
+
+.banner-content h1{
+    font-size:48px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.banner-content p{
+    margin-bottom: 30px;
+    font-size:20px;
+}
+
+.btn{
+    background:#0066cc;
+    color:white;
+    text-decoration:none;
+    padding:14px 30px;
+    border-radius:5px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    display: inline-block;
+}
+
+.btn:hover{
+    background: #004da6;
+}
+
+/* Global Section Centering */
+section{
+    padding:80px 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-title{
+    text-align:center;
+    font-size:36px;
+    color:#0066cc;
+    margin-bottom:50px;
+    position: relative;
+    width: 100%;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #0066cc;
+}
+
+/* About Section Grid Alignment */
+.about-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.about-img img{
+    width:100%;
+    height: auto;
+    border-radius:10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.about-text{
+    text-align: left;
+}
+
+.about-text h3{
+    font-size: 28px;
+    color: #003366;
+    margin-bottom: 15px;
+}
+
+.about-text p{
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.about-features {
+    list-style: none;
+}
+
+.about-features li {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Universal Layout Grids */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.card{
+    background:white;
+    padding:35px 25px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.card h3{
+    color: #003366;
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.card p{
+    color: #666;
+    font-size: 15px;
+}
+
+/* Doctors Section Center Modifiers */
+.doctor img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #eaf3ff;
+}
+
+/* Booking Form Configuration */
+form{
+    width: 100%;
+    max-width:650px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+form input,
+form select,
+form textarea{
+    width:100%;
+    padding:14px;
+    margin-bottom: 20px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    font-size: 15px;
+    outline: none;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus{
+    border-color: #0066cc;
+}
+
+form button{
+    background:#0066cc;
+    color:white;
+    border:none;
+    padding:14px 25px;
+    cursor:pointer;
+    width: 100%;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+form button:hover{
+    background: #004da6;
+}
+
+/* Gallery Section Centering */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.gallery img{
+    width:100%;
+    height: 240px;
+    object-fit:cover;
+    border-radius:10px;
+    transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+/* Feedback Layout Alignment */
+.feedback{
+    border-top:5px solid #0066cc;
+    text-align: center;
+}
+
+.feedback p {
+    font-style: italic;
+    margin: 15px 0;
+    color: #444;
+}
+
+.feedback h4 {
+    color: #003366;
+}
+
+/* Contact Block Layout Centering */
+.contact-section {
+    background:#eaf3ff;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-item {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    text-align: center;
+}
+
+.contact-item a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.map-box {
+    text-align: center;
+    width: 100%;
+}
+
+.map-box h3 {
+    color: #003366;
+    margin-bottom: 15px;
+}
+
+/* Footer Section styling */
+footer{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-size: 14px;
+}
+
+/* Media Queries for Viewports */
+@media(max-width:992px){
+    header{
+        padding: 15px 5%;
+        gap: 10px;
+    }
+    .about-container, 
+    .contact-container {
+        grid-template-columns:1fr;
+    }
+    .about-text {
+        text-align: center;
+    }
+    .about-features {
+        display: inline-block;
+        text-align: left;
+    }
+    section {
+        padding: 60px 5%;
+    }
+}
+
+@media(max-width:600px){
+    .banner-content h1{
+        font-size:32px;
+    }
+    .banner-content p{
+        font-size:16px;
+    }
+    form {
+        padding: 25px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-3H8v-2h3V8h2v3h3v2h-3v3z"/>
+    </svg>
+    Aditya Lifeline Hospital
+</div>
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#appointment">Appointment</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<section class="hero-banner" id="home">
+    <img src="bg3.jpg" alt="Hospital Front" height="500" width="800">
+    <div class="banner-content">
+        <h1>Your Health, Our Priority</h1>
+        <p>Advanced Healthcare With Compassion</p>
+        <a href="#appointment" class="btn">Book Appointment</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Us</h2>
+    <div class="about-container">
+        <div class="about-img">
+            <img src="aboutus.jpg" alt="About CarePlus">
+        </div>
+        <div class="about-text">
+            <h3>Welcome To CarePlus Hospital</h3>
+            <p>CarePlus Hospital provides comprehensive healthcare services with modern facilities, advanced technology, and experienced doctors dedicated to your health journeys.</p>
+            <ul class="about-features">
+                <li>✔ 24/7 Emergency Care</li>
+                <li>✔ Experienced Specialists</li>
+                <li>✔ Advanced Diagnostics</li>
+                <li>✔ Patient-Centered Care</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Emergency Care</h3>
+            <p>24/7 ambulance and trauma services.</p>
+        </div>
+        <div class="card">
+            <h3>Cardiology</h3>
+            <p>Advanced heart care treatments.</p>
+        </div>
+        <div class="card">
+            <h3>Neurology</h3>
+            <p>Brain and nervous system care.</p>
+        </div>
+        <div class="card">
+            <h3>Pediatrics</h3>
+            <p>Special healthcare for children.</p>
+        </div>
+        <div class="card">
+            <h3>Orthopedics</h3>
+            <p>Bone and joint treatments.</p>
+        </div>
+        <div class="card">
+            <h3>Radiology</h3>
+            <p>MRI, CT Scan and diagnostics.</p>
+        </div>
+    </div>
+</section>
+
+<section id="doctors">
+    <h2 class="section-title">Our Doctors</h2>
+    <div class="grid">
+        <div class="card doctor">
+            <img src="./file_00000000e7447208984a614c763950fe.png" alt="">
+            <h3>Dr. Aditya Urade </h3>
+            <p>Cardiologist</p>
+        </div>
+        <div class="card doctor">
+            <img src="./jay1.jpeg" alt="">
+            <h3>Dr. Jay Bhoyar</h3>
+            <p>Neurologist</p>
+        </div>
+        <div class="card doctor">
+            <img src="file_00000000d944720887139ca89f748106.png" alt="">
+            <h3>Dr. Sakshu</h3>
+            <p>Orthopedic Surgeon</p>
+        </div>
+    </div>
+</section>
+
+<section id="appointment">
+    <h2 class="section-title">Book Appointment</h2>
+    <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <select required>
+            <option value="" disabled selected>Select Department</option>
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Pediatrics</option>
+            <option>Orthopedics</option>
+        </select>
+        <input type="date" required>
+        <textarea rows="4" placeholder="Message"></textarea>
+        <button type="submit">Book Appointment Now</button>
+    </form>
+</section>
+
+<section id="gallery">
+    <h2 class="section-title">Hospital Gallery</h2>
+    <div class="gallery">
+        <img src="img34.jpg" alt="Gallery Image 1">
+        <img src="bg3.jpg" alt="Gallery Image 2">
+        <img src="bg2.jpg" alt="Gallery Image 3">
+        <img src="aboutus.jpg" alt="Gallery Image 4">
+    </div>
+</section>
+
+<section id="feedback">
+    <h2 class="section-title">Patient Feedback</h2>
+    <div class="grid">
+        <div class="card feedback">
+            <div>⭐⭐⭐⭐⭐</div>
+            <p>"Excellent doctors and friendly staff."</p>
+            <h4>- Rahul Sharma</h4>
+        </div>
+        <div class="card feedback">
+            <div>⭐⭐⭐⭐⭐</div>
+            <p>"Clean hospital and fast treatment."</p>
+            <h4>- Priya Patel</h4>
+        </div>
+        <div class="card feedback">
+            <div>⭐⭐⭐⭐⭐</div>
+            <p>"Outstanding healthcare services."</p>
+            <h4>- Amit Verma</h4>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact-section">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-container">
+        <div class="contact-info">
+            <div class="contact-item">
+                <p><strong>📍 Address:</strong> Main Road, Healthcare City</p>
+            </div>
+            <div class="contact-item">
+                <p><strong>📞 Phone:</strong> <a href="tel:+919876543210">+91 98765 43210</a></p>
+            </div>
+            <div class="contact-item">
+                <p><strong>✉ Email:</strong> <a href="mailto:info@adityalifelinehospital.com">info@adityalifelinehospital.com</a></p>
+            </div>
+            <div class="contact-item" style="border-top: 3px solid red;">
+                <p><strong>🚑 Emergency:</strong> <span style="color:red; font-weight:bold;">108</span></p>
+            </div>
+        </div>
+        
+        <div class="map-box">
+            <h3>Our Location</h3>
+            <iframe
+                src="https://www.google.com/maps?q=Mul,Chandrapur,Maharashtra&output=embed"
+                width="100%"
+                height="320"
+                style="border:0; border-radius:10px;"
+                allowfullscreen
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 CarePlus Hospital. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
